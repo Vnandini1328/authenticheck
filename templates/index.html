@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Is this document or photo <em>really</em> genuine?</h1>
+  <p>Upload a cheque, payment slip, signed PDF or photo. We analyse its hidden metadata, digital signature and GPS data to detect tampering.</p>
+  <a class="btn" href="#verify">Verify a file</a>
+</section>
+
+<section id="how" class="steps">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="step"><span>1</span><h3>Fingerprint</h3><p>File type detection and SHA-256 hash.</p></div>
+    <div class="step"><span>2</span><h3>Metadata</h3><p>Editing-software traces, camera identity, date gaps.</p></div>
+    <div class="step"><span>3</span><h3>Signature</h3><p>Detects edits made after a PDF was signed.</p></div>
+    <div class="step"><span>4</span><h3>GPS</h3><p>Validity, distance from claimed place, clock mismatch.</p></div>
+    <div class="step"><span>5</span><h3>Risk score</h3><p>Weighted 0–100 score and a clear verdict.</p></div>
+  </div>
+</section>
+
+<section id="verify" class="panel">
+  <h2>Verify a file</h2>
+  <form action="{{ url_for('verify_route') }}" method="post" enctype="multipart/form-data">
+    <label class="drop">
+      <input type="file" name="file" accept=".jpg,.jpeg,.png,.pdf" required>
+      <strong>Choose a JPG, PNG or PDF</strong>
+      <small>Use the original file. WhatsApp and screenshots remove metadata.</small>
+    </label>
+    <details>
+      <summary>Optional: GPS check (photos)</summary>
+      <div class="row">
+        <label>Claimed latitude<input name="lat" placeholder="17.4065"></label>
+        <label>Claimed longitude<input name="lon" placeholder="78.4772"></label>
+        <label>Camera time zone (hours from UTC)<input name="tz" value="5.5"></label>
+      </div>
+    </details>
+    <button class="btn" type="submit">Analyse file</button>
+  </form>
+</section>
+{% endblock %}

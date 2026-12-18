@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Result · AuthentiCheck{% endblock %}
+{% block content %}
+<section class="panel">
+  <div class="result-head">
+    <div>
+      <h2>{{ rep.file }}</h2>
+      <code>{{ rep.file_type|upper }} · SHA-256 {{ rep.sha256[:32] }}…</code>
+    </div>
+    <div class="score {{ level }}">
+      <b>{{ rep.risk_score }}</b><small>/100 risk</small>
+      <span>{{ rep.verdict }}</span>
+    </div>
+  </div>
+  <div class="bar"><div class="fill {{ level }}" style="width: {{ rep.risk_score }}%"></div></div>
+
+  <h3>Checks</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Layer</th><th>Check</th><th>Status</th><th>Detail</th></tr>
+    {% for f in rep.findings %}
+    <tr><td>{{ f.layer }}</td><td>{{ f.check }}</td>
+        <td><span class="pill {{ f.status|lower }}">{{ f.status }}</span></td><td>{{ f.detail }}</td></tr>
+    {% endfor %}
+  </table></div>
+
+  {% if map_url %}<p><a class="link" href="{{ map_url }}" target="_blank" rel="noopener">📍 View recorded GPS location on map</a></p>{% endif %}
+
+  <details open>
+    <summary>Extracted metadata</summary>
+    <div class="table-wrap"><table>
+      {% for k, v in meta.items() %}<tr><td class="k">{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}
+    </table></div>
+  </details>
+  <a class="btn" href="{{ url_for('index') }}#verify">Check another file</a>
+</section>
+{% endblock %}

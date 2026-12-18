@@ -1,0 +1,5 @@
+flask
+pillow
+pypdf
+opencv-python
+numpy
