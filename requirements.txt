@@ -1,5 +1,6 @@
 flask
+gunicorn
 pillow
 pypdf
-opencv-python
+opencv-python-headless
 numpy
